@@ -178,6 +178,7 @@ func (er ErrorResult) String() string {
 }
 
 type InitiateMultipartUpload struct {
+	XMLName  xml.Name `xml:"InitiateMultipartUploadResult"`
 	Bucket   string   `xml:"Bucket"`
 	Key      string   `xml:"Key"`
 	UploadID UploadID `xml:"UploadId"`

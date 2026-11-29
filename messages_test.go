@@ -211,3 +211,27 @@ func TestListMultipartUploadsResultIsTruncated(t *testing.T) {
 		t.Fatalf("expected <IsTruncated>false</IsTruncated> in XML, got: %s", string(out))
 	}
 }
+
+func TestInitiateMultipartUploadXML(t *testing.T) {
+	response := InitiateMultipartUpload{
+		Bucket:   "test-bucket",
+		Key:      "test-object",
+		UploadID: "test-upload-id",
+	}
+
+	const expected = "" +
+		"<InitiateMultipartUploadResult>" +
+		"<Bucket>test-bucket</Bucket>" +
+		"<Key>test-object</Key>" +
+		"<UploadId>test-upload-id</UploadId>" +
+		"</InitiateMultipartUploadResult>"
+
+	out, err := xml.Marshal(&response)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	if string(out) != expected {
+		t.Fatalf("unexpected XML output: %s", string(out))
+	}
+}
