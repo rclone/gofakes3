@@ -211,3 +211,23 @@ func TestListMultipartUploadsResultIsTruncated(t *testing.T) {
 		t.Fatalf("expected <IsTruncated>false</IsTruncated> in XML, got: %s", string(out))
 	}
 }
+
+func TestInitiateMultipartUploadResultRootElement(t *testing.T) {
+	// The S3 API requires the CreateMultipartUpload response root element
+	// to be InitiateMultipartUploadResult; strict clients reject anything
+	// else. Construct the value the way the handler does.
+	res := InitiateMultipartUpload{
+		Xmlns:    "http://s3.amazonaws.com/doc/2006-03-01/",
+		Bucket:   "mybucket",
+		Key:      "mykey",
+		UploadID: "upload123",
+	}
+	out, err := xml.Marshal(&res)
+	if err != nil {
+		t.Fatal(err)
+	}
+	expected := `<InitiateMultipartUploadResult xmlns="http://s3.amazonaws.com/doc/2006-03-01/"><Bucket>mybucket</Bucket><Key>mykey</Key><UploadId>upload123</UploadId></InitiateMultipartUploadResult>`
+	if string(out) != expected {
+		t.Fatalf("unexpected XML output:\n got: %s\nwant: %s", string(out), expected)
+	}
+}

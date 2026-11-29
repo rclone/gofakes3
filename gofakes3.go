@@ -1266,6 +1266,7 @@ func (g *GoFakeS3) initiateMultipartUpload(bucket, object string, w http.Respons
 	}
 
 	out := InitiateMultipartUpload{
+		Xmlns:    "http://s3.amazonaws.com/doc/2006-03-01/",
 		UploadID: uploadID,
 		Bucket:   bucket,
 		Key:      object,
